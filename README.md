@@ -1,5 +1,12 @@
 
 # SensorGuard AI
+
+## 🚀 Live Demo
+
+Try SensorGuard AI here:
+
+https://sensorguard-ai-ajqpvvhxhu7txjrwnoasbr.streamlit.app/
+
 ### An Adaptive Multimodal Sensor Intelligence System
 
 SensorGuard AI is an AI-powered prototype designed to maintain sensor intelligence when one or more sensor modalities become unavailable.
