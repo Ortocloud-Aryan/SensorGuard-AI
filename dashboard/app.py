@@ -84,6 +84,21 @@ def load_everything():
 
 
 healthy, te, models = load_everything()
+print("\n--- FULL TEST MODEL EVALUATION ---")
+
+for sensor, info in models.items():
+    col = PRIMARY[sensor]
+    truth = healthy.iloc[te][col].values
+
+    ai_mae = np.abs(truth - info["pred"]).mean()
+    baseline_mae = np.abs(truth - info["baseline"]).mean()
+
+    improvement = (baseline_mae - ai_mae) / baseline_mae * 100
+
+    print(f"\n{sensor.upper()}")
+    print(f"AI MAE: {ai_mae:.3f}")
+    print(f"Baseline MAE: {baseline_mae:.3f}")
+    print(f"Improvement: {improvement:.2f}%")
 test_df = healthy.iloc[te].reset_index(drop=True)
 n = len(test_df)
 total_min = n // 60
@@ -187,7 +202,7 @@ fig.update_layout(height=680, margin=dict(t=48, b=52, l=18, r=18),
                   hovermode="x unified")
 for annotation in fig.layout.annotations:
     annotation.font = dict(color="#34483b", size=12, family="Inter, -apple-system, sans-serif")
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 # ---------------- Quality of the reconstruction ----------------
 info = models[failed_sensor]
