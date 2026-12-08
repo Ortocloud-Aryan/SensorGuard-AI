@@ -7,6 +7,8 @@ Try SensorGuard AI here:
 
 https://sensorguard-ai-ajqpvvhxhu7txjrwnoasbr.streamlit.app/
 
+demo video github repo : https://github.com/Ortocloud-Aryan/SensorGuard-AI_demo_video/tree/main
+
 ### An Adaptive Multimodal Sensor Intelligence System
 
 SensorGuard AI is an AI-powered prototype designed to maintain sensor intelligence when one or more sensor modalities become unavailable.
